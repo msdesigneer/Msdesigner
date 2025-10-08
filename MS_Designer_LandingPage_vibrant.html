@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MS Designer — Transformando ideias em design</title>
+  <style>
+    /* Reset & base */
+    :root{
+      --pink:#FF0069;
+      --orange:#FF7A00;
+      --purple:#D300C5;
+      --grad: linear-gradient(90deg,var(--pink),var(--orange),var(--purple));
+      --bg:#000;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.06);
+      --text:#FFFFFF;
+      --muted: rgba(255,255,255,0.85);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding-bottom:120px; /* space for footer */
+    }
+
+    /* Container */
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* Header */
+    header{
+      text-align:center;
+      padding:44px 20px 10px;
+    }
+    .logo{
+      width:160px;
+      height:auto;
+      display:inline-block;
+      border-radius:12px;
+      padding:8px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+      animation: floatLogo 6s ease-in-out infinite;
+    }
+    @keyframes floatLogo{
+      0%{transform:translateY(0)}
+      50%{transform:translateY(-6px)}
+      100%{transform:translateY(0)}
+    }
+    header h1{
+      margin-top:18px;
+      font-size:2.6rem;
+      letter-spacing:1px;
+    }
+    header p.lead{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:1.05rem;
+      max-width:780px;
+      margin-left:auto;margin-right:auto;
+    }
+
+    /* Hero CTA */
+    .hero{
+      display:flex;
+      gap:24px;
+      align-items:center;
+      justify-content:center;
+      margin-top:28px;
+      flex-wrap:wrap;
+    }
+    .btn-primary{
+      display:inline-flex;
+      gap:12px;
+      align-items:center;
+      padding:14px 20px;
+      border-radius:999px;
+      background:var(--grad);
+      color:#fff;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow: 0 8px 30px rgba(211,0,197,0.12);
+      transform: translateZ(0);
+    }
+    .btn-outline{
+      padding:12px 18px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.08);
+      color:var(--muted);
+      text-decoration:none;
+      background:transparent;
+    }
+
+    /* Sections */
+    section{padding:60px 0}
+    h2.section-title{
+      font-size:2rem;
+      background:var(--grad);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      display:inline-block;
+      margin-bottom:12px;
+    }
+    .section-sub{color:var(--muted); margin-bottom:28px; max-width:900px;margin-left:auto;margin-right:auto}
+
+    /* About */
+    .about{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      border-radius:var(--radius);
+      padding:28px;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      animation:fadeInUp .7s ease both;
+    }
+    .about p{color:var(--muted); font-size:1.05rem}
+
+    /* Services grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+      margin-top:18px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,0.04);
+      transition:transform .45s cubic-bezier(.2,.9,.3,1), box-shadow .35s;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::after{
+      content:'';
+      position:absolute;
+      left:-60%;
+      top:-30%;
+      width:220%;
+      height:150%;
+      background: var(--grad);
+      filter: blur(40px);
+      opacity:0.06;
+      transform: rotate(20deg);
+      transition:opacity .45s;
+    }
+    .card h3{font-size:1.05rem;margin-bottom:8px}
+    .card p{color:var(--muted);font-size:0.95rem}
+    .card:hover{
+      transform: translateY(-10px) rotate(-0.3deg);
+      box-shadow: 0 18px 60px rgba(255,0,105,0.08);
+    }
+    .card .tag{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:0.8rem;
+      font-weight:700;
+      background: linear-gradient(90deg, rgba(255,0,105,0.12), rgba(243,115,8,0.07));
+      color:#fff;
+      margin-bottom:12px;
+    }
+
+    /* Contact form */
+    .contact-wrap{
+      display:flex;
+      gap:28px;
+      align-items:flex-start;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+    .contact-card{
+      flex:1 1 420px;
+      max-width:520px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:22px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+      animation:fadeInUp .7s .1s both;
+    }
+    label{display:block;font-size:0.85rem;color:var(--muted);margin-bottom:6px}
+    input[type="text"], input[type="email"], textarea{
+      width:100%;
+      padding:12px 14px;
+      border-radius:10px;
+      border: none;
+      outline:none;
+      font-size:0.98rem;
+      margin-bottom:12px;
+      background:#fff;
+      color:#111;
+    }
+    textarea{min-height:130px;resize:vertical}
+    .btn-send{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:12px;
+      border:none;
+      cursor:pointer;
+      background:var(--grad);
+      color:#fff;
+      font-weight:700;
+      transition:transform .2s;
+    }
+    .btn-send:hover{transform:translateY(-4px)}
+
+    /* Footer */
+    footer{
+      position:fixed;
+      left:0;right:0;bottom:0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.8));
+      padding:14px 10px;
+      border-top:1px solid rgba(255,255,255,0.03);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      z-index:80;
+    }
+    .social-links a{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      text-decoration:none;
+      color:#fff;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.04);
+      transition:all .3s;
+    }
+    .social-links a:hover{
+      transform:translateY(-6px);
+      box-shadow: 0 10px 30px rgba(211,0,197,0.10);
+      background:var(--grad);
+    }
+
+    /* Floating WhatsApp button with text */
+    .whatsapp-float{
+      position:fixed;
+      right:20px;
+      bottom:90px;
+      z-index:100;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      background: linear-gradient(90deg, rgba(255,0,105,0.12), rgba(255,122,0,0.08));
+      padding:10px 14px;
+      border-radius:40px;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px);
+      transition:transform .2s;
+    }
+    .whatsapp-float:hover{transform:translateY(-6px)}
+    .whatsapp-float img{width:28px;height:28px}
+    .whatsapp-float .text{font-weight:700;color:var(--text);font-size:0.95rem}
+    .whatsapp-float small{display:block;color:var(--muted);font-size:0.78rem;font-weight:600}
+
+    /* Animations */
+    @keyframes fadeInUp{
+      from{opacity:0; transform:translateY(14px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    /* Responsive tweaks */
+    @media (max-width:880px){
+      header h1{font-size:2.2rem}
+      .hero{flex-direction:column}
+      .contact-wrap{flex-direction:column}
+      footer{position:static; padding:18px 10px; margin-top:28px}
+      .whatsapp-float{right:14px;bottom:110px}
+    }
+    @media (max-width:520px){
+      .logo{width:120px}
+      .whatsapp-float .text{display:none}
+      .whatsapp-float{padding:10px;border-radius:999px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <img class="logo" src="B4961944-051D-4258-BCFE-D5F697CB7B7B.png" alt="Logo MS Designer" />
+      <h1>MS Designer</h1>
+      <p class="lead">Transformando ideias em designs criativos, profissionais e inesquecíveis — identidade visual, social media, landing pages e muito mais.</p>
+
+      <div class="hero" style="margin-top:18px;">
+        <a class="btn-primary" href="#contato">Quero um projeto</a>
+        <a class="btn-outline" href="https://instagram.com/msdesignerr_" target="_blank">Ver Instagram</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="sobre">
+        <h2 class="section-title">Sobre Mim</h2>
+        <p class="section-sub">Olá! Sou Mariana Sousa — criativa, detalhista e especialista em design com foco em resultados. Trabalho desde identidades visuais e logos até estratégias visuais para redes sociais, mockups, landing pages e customizações exclusivas.</p>
+        <div class="about">
+          <p>Com experiência na criação de marcas memoráveis e materiais que convertem, minha abordagem mistura pesquisa de mercado, tipografia estratégica e estética ousada. Cada projeto é pensado para comunicar a personalidade da marca e gerar conexão com seu público.</p>
+        </div>
+      </section>
+
+      <section id="servicos">
+        <h2 class="section-title">Serviços</h2>
+        <p class="section-sub"><em>Transformo ideias em design com propósito e autenticidade.</em></p>
+
+        <div class="grid">
+          <div class="card" style="animation:fadeInUp .6s both">
+            <span class="tag">Identidade</span>
+            <h3>Identidade Visual</h3>
+            <p>Criação de marcas e diretrizes visuais que comunicam sua essência.</p>
+          </div>
+
+          <div class="card" style="animation:fadeInUp .65s both">
+            <span class="tag">Marca</span>
+            <h3>Criação de Logos</h3>
+            <p>Logotipos exclusivos, versáteis e prontos para aplicação em qualquer mídia.</p>
+          </div>
+
+          <div class="card" style="animation:fadeInUp .7s both">
+            <span class="tag">Social</span>
+            <h3>Artes para Redes Sociais</h3>
+            <p>Posts, stories e campanhas com layout otimizado para engajamento.</p>
+          </div>
+
+          <div class="card" style="animation:fadeInUp .75s both">
+            <span class="tag">Gestão</span>
+            <h3>Social Media</h3>
+            <p>Planejamento visual e packs de conteúdo para fortalecer sua presença online.</p>
+          </div>
+
+          <div class="card" style="animation:fadeInUp .8s both">
+            <span class="tag">Web</span>
+            <h3>Landing Pages</h3>
+            <p>Desenvolvo páginas focadas em conversão para captar clientes e leads.</p>
+          </div>
+
+          <div class="card" style="animation:fadeInUp .85s both">
+            <span class="tag">Uniforme</span>
+            <h3>Design de Uniformes</h3>
+            <p>Peças pensadas para identidade e funcionalidade da equipe.</p>
+          </div>
+
+          <div class="card" style="animation:fadeInUp .9s both">
+            <span class="tag">Custom</span>
+            <h3>Customização de Peças</h3>
+            <p>Aplicações e estampas personalizadas para produtos e peças físicas.</p>
+          </div>
+
+          <div class="card" style="animation:fadeInUp .95s both">
+            <span class="tag">Mockup</span>
+            <h3>Mockups & Apresentações</h3>
+            <p>Apresentações visuais e mockups realistas para valorizar seu projeto.</p>
+          </div>
+
+          <div class="card" style="animation:fadeInUp 1s both">
+            <span class="tag">Proposta</span>
+            <h3>Propostas Comerciais</h3>
+            <p>Material profissional para negociação e apresentação de serviços.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato">
+        <h2 class="section-title">Contato</h2>
+        <p class="section-sub">Pronta para conversar sobre seu projeto? Me envie uma mensagem — respondo rápido!</p>
+
+        <div class="contact-wrap">
+          <div class="contact-card">
+            <form action="mailto:msdesigneer@gmail.com" method="post" enctype="text/plain">
+              <label for="nome">Nome</label>
+              <input id="nome" type="text" name="nome" placeholder="Seu nome" required>
+
+              <label for="email">E-mail</label>
+              <input id="email" type="email" name="email" placeholder="seu@email.com" required>
+
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Me conte sobre seu projeto..." required></textarea>
+
+              <button class="btn-send" type="submit">Enviar Mensagem</button>
+            </form>
+          </div>
+
+          <div style="flex:1 1 320px; max-width:420px; color:var(--muted);">
+            <div style="background:var(--glass); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03);">
+              <strong style="display:block; font-size:1.05rem; margin-bottom:8px">Contato Rápido</strong>
+              <p style="margin-bottom:8px">E-mail: <a href="mailto:msdesigneer@gmail.com" style="color:inherit; text-decoration:underline">msdesigneer@gmail.com</a></p>
+              <p style="margin-bottom:8px">WhatsApp: <a href="https://wa.me/5599988105758" style="color:inherit; text-decoration:underline">+55 99 98810-5758</a></p>
+              <p style="margin-bottom:8px">Instagram: <a href="https://instagram.com/msdesignerr_" target="_blank" style="color:inherit; text-decoration:underline">@msdesignerr_</a></p>
+              <p style="margin-top:12px; color:var(--muted)">Atendo projetos para pequenas empresas, empreendedoras e marcas pessoais.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating WhatsApp (with text) -->
+  <a class="whatsapp-float" href="https://wa.me/5599988105758" target="_blank" aria-label="Fale comigo no WhatsApp">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    <div>
+      <div class="text">Fale comigo no WhatsApp</div>
+      <small>+55 99 98810-5758</small>
+    </div>
+  </a>
+
+  <!-- Footer (inline to allow fixed footer style earlier) -->
+  <footer>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div style="font-weight:700">MS Designer</div>
+      <div style="color:var(--muted)">© 2025 • Criado por Mariana Sousa</div>
+    </div>
+
+    <div class="social-links" style="margin-left:18px">
+      <a href="https://instagram.com/msdesignerr_" target="_blank">Instagram</a>
+      <a href="https://wa.me/5599988105758" target="_blank">WhatsApp</a>
+    </div>
+  </footer>
+
+</body>
+</html>
